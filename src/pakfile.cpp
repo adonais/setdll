@@ -647,14 +647,6 @@ int doBinareFile(const char* path) {
     if(js.empty()){fprintf(stderr,"[!] Failed to unzip the target resource\n");return 5;}
     printf("[+] Original JS plaintext %zu bytes\n",js.size());
 
-    if((psec = (char *)memmem(js.data(), 13, key, 4)) == NULL){
-        printf("[!] No JS import [resources id=%u]\n", tid);return 5;
-    } else {
-        psec += strlen(key);
-        snprintf(impsym, 2, "%s", psec);
-        printf("[+] JS import symbol[%s]\n", impsym);
-    }
-
     if(memmem(js.data(), js.size(), "Portable msedge++", 17)){
         printf("[=] Hook already exists[resources id=%u], skipping to keep it idempotent\n", tid);return 0;
     }
@@ -679,7 +671,14 @@ int doBinareFile(const char* path) {
         printf("[+] Start modifying Chrome resource files\n");
         memcpy(begin, html.c_str(), html.length());
         size = html.length();
-    } else {
+    } else if (size > 13) {
+        if ((psec = (char *)memmem(js.data(), 13, key, 4)) == NULL) {
+            printf("[!] No JS import [resources id=%u]\n", tid);return 5;
+        } else {
+            psec += strlen(key);
+            snprintf(impsym, 2, "%s", psec);
+            printf("[+] JS import symbol[%s]\n", impsym);
+        }
         std::vector<uint8_t> v2 = dec_stream(impsym);
         if(v2.empty()){fprintf(stderr,"[!] Failed to unzip stream resource\n");return 5;}
         js.insert(js.end(), std::make_move_iterator(v2.begin()), std::make_move_iterator(v2.end()));
