@@ -19,7 +19,7 @@ DEPS = $(BIND)\detours.lib
 !IF "$(GZIP)" == "1"
 CFLAGS = $(CFLAGS) -D_GZIP
 DEPS = $(DEPS) $(BIND)\gzip.lib
-LIBS = $(LIBS) $(BIND)\gzip.lib
+LIBS = $(LIBS) $(BIND)\gzip.lib $(BIND)\zstd.lib
 PAK_OBJ = $(OBJD)\pakfile.obj
 PAK_CPP = pakfile.cpp
 PAK_H = pakfile.h
