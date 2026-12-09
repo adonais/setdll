@@ -754,7 +754,7 @@ int doBinareFile(const char* path) {
         ReplaceStringInPlace(html, R"(?hidden="${!this.shouldShowIcons_()}")",
                          R"(hidden="true")");
         const char product_title[] =
-            R"({aboutBrowserVersion}</div><div class="secondary">Powered by <a target="_blank" href="https://github.com/adonais/libportable">Portable msedge++</a> )" "1.3.0" " (by adonais)"
+            R"({aboutBrowserVersion}</div><div class="secondary">Powered by <a target="_blank" href="https://github.com/adonais/libportable">Portable msedge++</a> )" "1.4.0" " (by adonais)"
             R"(</div>)";
         ReplaceStringInPlace(html, R"({aboutBrowserVersion}</div>)", product_title);
         if (html.length() > size) {
